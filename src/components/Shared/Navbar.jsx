@@ -31,6 +31,7 @@ const Navbar = () => {
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.4 }}
       className="w-full  text-white bg-primary py-6"
+      // bg-[#0a457b]
     >
       <div className="w-full lg:w-[90%] mx-auto px-4 lg:px-0">
         <div className=" bg-white/10 backdrop-blur-[24px] py-3 lg:py-2.5 px-3  lg:px-4 rounded-2xl">

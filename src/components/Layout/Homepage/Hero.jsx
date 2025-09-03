@@ -44,33 +44,33 @@ const rateInfo = [
 ];
 
 const Hero = () => {
-    const [currentSlide, setCurrentSlide] = useState(0);
+  const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const images = [user1, user2, user3, user4];
-  
+
   // For mobile: reverse the order [last, ..., first]
   const mobileOrder = [3, 2, 1, 0];
   const mobileImages = mobileOrder.map(index => images[index]);
-  
+
   // Auto slide every 3 seconds
   useEffect(() => {
     if (isPaused) return;
-    
+
     const interval = setInterval(() => {
       setCurrentSlide(prev => (prev + 1) % images.length);
     }, 3000);
-    
+
     return () => clearInterval(interval);
   }, [isPaused, images.length]);
-  
+
   const goToSlide = (index) => {
     setCurrentSlide(index);
   };
-  
+
   const nextSlide = () => {
     setCurrentSlide(prev => (prev + 1) % images.length);
   };
-  
+
   const prevSlide = () => {
     setCurrentSlide(prev => (prev - 1 + images.length) % images.length);
   };
@@ -81,8 +81,9 @@ const Hero = () => {
       whileInView="show"
       viewport={{ once: true, amount: 0.2 }}
       // className="min-h-[88vh] flex items-center pb-14 xl:pb-8 bg-primary text-white w-full"
-      className="w-full min-h-screen  md:min-h-[120vh] bg-cover bg-center relative pt-6 lg:pt-20 "
-      style={{ backgroundImage: `url(${bgEffect.src})` }}
+    className="w-full min-h-screen  md:min-h-[120vh] bg-cover bg-center relative pt-6 lg:pt-20 "
+    style={{ backgroundImage: `url(${bgEffect.src})` }}
+    // bg-gradient-to-b from-[#0a457b] to-[#afeafc]
     >
       <div className="w-full lg:w-[90%] mx-auto px-4 lg:px-0">
         <div className="flex flex-col lg:flex-row justify-between  text-white lg:mt-10 2xl:mt-0">
@@ -108,7 +109,7 @@ const Hero = () => {
           </div>
 
           <div className="hidden lg:flex flex-col gap-[22px] w-full max-w-[400px] lg:ml-auto mt-10 lg:mt-16 overflow-hidden">
-           {rateInfo.map((item, index) => {
+            {rateInfo.map((item, index) => {
               const isActive = index === 1;
               return (
                 <motion.div
@@ -120,11 +121,10 @@ const Hero = () => {
                     y: 0,
                   }}
                   transition={{ delay: index * 0.5, type: "spring", duration: 1 }}
-                  className={`bg-white ${
-                    isActive
+                  className={`bg-white ${isActive
                       ? "relative z-20 shadow-[0_0px_25px_18px_rgb(0,6,177)] md:shadow-[0_0px_45px_28px_rgb(0,6,177)] opacity-100"
                       : ""
-                  } border w-full border-[#DEDEDE] flex justify-between items-center px-4 py-3.5 rounded-[16px]`}
+                    } border w-full border-[#DEDEDE] flex justify-between items-center px-4 py-3.5 rounded-[16px]`}
                 >
                   <div className="flex items-center gap-3.5">
                     <Image
@@ -152,7 +152,7 @@ const Hero = () => {
           </div>
         </div>
       </div>
- <div className="absolute -bottom-[6%] lg:-bottom-[20%] left-1/2 -translate-x-1/2 w-full lg:w-[90%] mx-auto px-4 lg:px-0">
+      <div className="absolute -bottom-[6%] lg:-bottom-[20%] left-1/2 -translate-x-1/2 w-full lg:w-[90%] mx-auto px-4 lg:px-0">
         {/* Desktop Grid (original order) */}
         <div className="hidden lg:grid grid-cols-4 gap-7">
           {images?.map((src, index) => (
@@ -172,9 +172,9 @@ const Hero = () => {
             </motion.div>
           ))}
         </div>
-        
+
         {/* Mobile Carousel (reversed order) */}
-        <div 
+        <div
           className="lg:hidden relative overflow-hidden rounded-xl h-[280px]"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
@@ -191,12 +191,12 @@ const Hero = () => {
                   src={src}
                   alt={`User ${index + 1}`}
                   className="rounded-xl object-cover object-center h-[370px] w-full"
-                  // layout="responsive"
+                // layout="responsive"
                 />
               </div>
             ))}
           </div>
-          
+
         </div>
       </div>
     </motion.div>
